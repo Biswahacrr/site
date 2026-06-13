@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISWAJIT RABHA | PREMIUM PORTAL</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        /* --- SYSTEM DESIGN SYSTEM CONFIG --- */
+        :root {
+            --primary-purple: #7c3aed;
+            --primary-glow: #a855f7;
+            --border-purple: rgba(168, 85, 247, 0.4);
+            --text-main: #f3f4f6;
+            --cyber-cyan: #00f5ff;
+            --gemini-bg: #131314;
+            --gemini-surface: #1e1f20;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            background-color: transparent;
+            color: var(--text-main);
+        }
+
+        /* ─── FIXED VIDEO BACKGROUND ENGINE (ULTIMATE FIX) ─── */
+        .video-background-mainframe {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -10;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .video-background-mainframe video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Dark Atmospheric Glass Mask Overlay */
+        .video-overlay-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -9;
+            background: rgba(6, 4, 12, 0.65);
+            backdrop-filter: blur(1px);
+            pointer-events: none;
+        }
+
+        /* --- SCREENSHOT NAVIGATION BAR --- */
+        .screenshot-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-logo-cluster {
+            font-weight: 900;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+        .brand-logo-cluster span {
+            color: var(--primary-glow);
+        }
+
+        .navbar-links-center {
+            display: flex;
+            list-style: none;
+            gap: 1.2rem;
+        }
+        .navbar-links-center a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .navbar-links-center a:hover, .navbar-links-center a.active {
+            color: #fff;
+            text-shadow: 0 0 8px var(--primary-glow);
+        }
+
+        .btn-pill-signup {
+            background: var(--primary-purple);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 10px var(--primary-purple);
+        }
+
+        /* --- HERO SCREENSHOT LAYOUT SECTION --- */
+        .hero-viewport-arena {
+            min-height: calc(100vh - 70px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            z-index: 1;
+        }
+
+        .top-sub-tagline {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #fff;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--primary-glow);
+            padding-bottom: 4px;
+        }
+
+        .screenshot-main-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: -0.5rem;
+        }
+
+        .screenshot-giant-number {
+            font-size: 7.5rem;
+            font-weight: 900;
+            color: var(--primary-purple);
+            line-height: 0.9;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 35px rgba(124, 58, 237, 0.8);
+        }
+
+        .badge-inline-container {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .badge-node-item {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a78bfa;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .badge-node-item::before {
+            content: '●';
+            color: var(--primary-glow);
+        }
+
+        .hero-description-block {
+            max-width: 500px;
+            font-size: 0.85rem;
+            color: #d1d5db;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+
+        .cta-btn-deck {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-marketplace-primary {
+            background: var(--primary-purple);
+            color: #fff;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-marketplace-primary:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 25px rgba(124, 58, 237, 0.9);
+        }
+
+        .btn-gemini-ai-launcher {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: transform 0.2s;
+        }
+        .btn-gemini-ai-launcher:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.7);
+        }
+
+        .social-vector-grid {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .social-link-icon-node {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: bold;
+            transition: all 0.2s;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .social-link-icon-node:hover {
+            color: #fff;
+            background: rgba(124, 58, 237, 0.3);
+            border-color: var(--primary-glow);
+            transform: translateY(-2px);
+        }
+
+        /* --- PERMANENT GLASS DISCLAIMER FOOTPRINT --- */
+        .system-disclaimer-card {
+            max-width: 540px;
+            width: 90%;
+            background: rgba(10, 6, 18, 0.75);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            padding: 1.2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.15);
+        }
+        .disclaimer-lbl {
+            color: #a855f7;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            display: block;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
+        }
+        .disclaimer-text {
+            font-size: 0.8rem;
+            color: #d1d5db;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* --- PERMANENT SIDE LIVE VISITOR WIDGET --- */
+        .floating-visitor-panel {
+            position: fixed;
+            right: 20px;
+            top: 45%;
+            transform: translateY(-50%);
+            background: rgba(10, 6, 18, 0.85);
+            border: 1px solid var(--border-purple);
+            border-radius: 10px;
+            padding: 0.8rem 1.2rem;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4);
+            z-index: 10;
+            backdrop-filter: blur(10px);
+        }
+        .visitor-widget-lbl {
+            font-size: 0.65rem;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+        .visitor-widget-count {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--cyber-cyan);
+            text-shadow: 0 0 8px var(--cyber-cyan);
+        }
+
+        /* --- FLOATING AUDIO SYSTEM --- */
+        .audio-capsule-widget {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            z-index: 10;
+        }
+        .audio-ctrl-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* --- GLASSMORPHISM POPUP WINDOWS --- */
+        .system-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+        .modal-window-frame {
+            background: rgba(17, 12, 28, 0.95);
+            border: 1px solid var(--border-purple);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 0 0 25px var(--border-purple);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 780px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+        .modal-header-deck {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .btn-modal-close {
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .modal-navigation-tabs { display: flex; background: rgba(0, 0, 0, 0.3); }
+        .tab-nav-button {
+            flex: 1; padding: 0.9rem; background: transparent; border: none;
+            color: #9ca3af; font-weight: 700; text-transform: uppercase; font-size: 0.75rem;
+            cursor: pointer; border-bottom: 2px solid transparent;
+        }
+        .tab-nav-button.active { color: #fff; background: rgba(168, 85, 247, 0.1); border-bottom-color: var(--primary-glow); }
+        .modal-content-body { padding: 1.5rem; overflow-y: auto; flex: 1; }
+        .modal-tab-panel { display: none; }
+        .modal-tab-panel.active { display: block; }
+
+        /* --- DYNAMIC AUTOMATIC ROUTINE COMPONENT --- */
+        .live-date-header-row { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.4); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .pulse-dot { width: 10px; height: 10px; background: #22c55e; border-radius: 50%; display: inline-block; animation: pulse 1.4s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        .btn-full-routine-link { display: block; text-align: center; background: rgba(124, 58, 237, 0.15); color: #fff; text-decoration: none; padding: 0.8rem; border-radius: 6px; font-weight: 700; margin-bottom: 1rem; border: 1px solid var(--border-purple); }
+        .timetable-slots-wrapper { display: flex; flex-direction: column; gap: 0.6rem; }
+        .slot-pill-node { background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.05); padding: 0.6rem 1rem; border-radius: 6px; display: flex; justify-content: space-between; font-size: 0.85rem; }
+        
+        /* ─── NEW HIGH-TIER CYBERPUNK ID CARD DESIGN (UPGRADED ULTRA DESIGN) ─── */
+        .premium-atx-id-card {
+            width: 100%; 
+            max-width: 440px; 
+            height: 260px; 
+            background: linear-gradient(135deg, #090514 0%, #120a2a 50%, #030107 100%);
+            border-radius: 16px; 
+            border: 2px solid transparent; 
+            background-image: linear-gradient(#090514, #030107), linear-gradient(135deg, #a855f7, #00f5ff, #7c3aed);
+            background-origin: border-box;
+            background-clip: content-box, border-box;
+            padding: 1.5rem;
+            margin: 0 auto 1.5rem auto; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between;
+            box-shadow: 0 0 35px rgba(168, 85, 247, 0.35), inset 0 0 20px rgba(0, 245, 255, 0.05);
+            overflow: hidden;
+        }
+        .id-card-glow-line {
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+            animation: id-scan 3s linear infinite;
+        }
+        @keyframes id-scan { 0% { left: -100%; } 100% { left: 100%; } }
+        
+        .id-top-deck { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-start; 
+            border-bottom: 1px dashed rgba(168, 85, 247, 0.3);
+            padding-bottom: 0.8rem;
+        }
+        .id-system-header { text-align: left; }
+        .id-system-title { font-size: 0.85rem; font-weight: 900; color: #fff; letter-spacing: 1px; }
+        .id-system-subtitle { font-size: 0.55rem; color: var(--cyber-cyan); font-weight: bold; letter-spacing: 0.5px; }
+        
+        .id-middle-deck {
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            margin-top: 0.6rem;
+            flex: 1;
+        }
+        .id-photo-frame { 
+            width: 80px; 
+            height: 95px; 
+            border: 1px solid var(--primary-purple); 
+            border-radius: 8px; 
+            overflow: hidden; 
+            background: rgba(0, 0, 0, 0.6); 
+            box-shadow: 0 0 15px rgba(124, 58, 237, 0.4); 
+            position: relative;
+        }
+        .id-photo-frame::after {
+            content: ''; position: absolute; top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(rgba(0,245,255,0.1) 50%, rgba(0,0,0,0.2) 50%);
+            background-size: 100% 4px;
+        }
+        .id-photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .id-bio-details {
+            flex: 1;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .id-gold-microchip { 
+            width: 40px; 
+            height: 30px; 
+            background: linear-gradient(135deg, #ffd700 0%, #aa7c11 100%); 
+            border-radius: 4px; 
+            margin-left: auto;
+            box-shadow: 0 0 5px rgba(212,175,55,0.3);
+        }
+        .id-account-serial { 
+            font-family: 'Courier New', monospace; 
+            font-size: 1.1rem; 
+            font-weight: 900; 
+            letter-spacing: 1px; 
+            color: var(--cyber-cyan); 
+            text-shadow: 0 0 5px rgba(0, 245, 255, 0.4); 
+        }
+        .id-bottom-deck { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: flex-end; 
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 0.5rem;
+        }
+        .id-field-lbl { font-size: 0.5rem; color: #a78bfa; text-transform: uppercase; letter-spacing: 0.5px; }
+        .id-field-val { font-size: 0.9rem; font-weight: 800; color: #fff; margin-top: 1px; }
+
+        /* ─── REAL WORKING AUTHENTIC GEMINI LOOK AI BOT ─── */
+        .gemini-chat-mainframe {
+            display: flex; height: 460px; background: var(--gemini-bg); border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden;
+        }
+        .gemini-sidebar-commands {
+            width: 220px; background: var(--gemini-surface); border-right: 1px solid rgba(255,255,255,0.05);
+            display: flex; flex-direction: column; padding: 0.8rem;
+        }
+        .gemini-sidebar-title { font-size: 0.7rem; font-weight: 700; color: #9ca3af; text-transform: uppercase; margin-bottom: 0.5rem; letter-spacing: 0.5px; }
+        .commands-scroller-node { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 0.3rem; padding-right: 4px; }
+        .command-badge-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); padding: 0.4rem; border-radius: 6px; font-size: 0.72rem; color: #c4c7c5; cursor: pointer; transition: background 0.2s; text-align: left;}
+        .command-badge-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .gemini-chat-chatbox { flex: 1; display: flex; flex-direction: column; background: var(--gemini-bg); }
+        .gemini-chat-logs { flex: 1; overflow-y: auto; padding: 1.2rem; display: flex; flex-direction: column; gap: 1.2rem; }
+        .gemini-bubble { max-width: 85%; font-size: 0.88rem; line-height: 1.6; color: #e3e3e3; }
+        .gemini-bubble.user-side { background: #303132; padding: 0.6rem 1rem; border-radius: 18px; align-self: flex-end; max-width: 70%; }
+        .gemini-bubble.ai-side { align-self: flex-start; display: flex; gap: 0.8rem; }
+        .gemini-avatar { width: 28px; height: 28px; background: linear-gradient(135deg, #7a97ff, #b372ff); border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: #fff; }
+        .gemini-chat-input-bar { display: flex; padding: 1rem; background: var(--gemini-bg); gap: 0.6rem; align-items: center; }
+        .gemini-text-field { flex: 1; background: var(--gemini-surface); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 0.75rem 1.2rem; color: #fff; outline: none; font-size: 0.85rem; }
+        .gemini-text-field:focus { border-color: #a855f7; }
+        .btn-gemini-send { background: #3b82f6; color: #fff; border: none; padding: 0.7rem 1.4rem; border-radius: 24px; cursor: pointer; font-weight: 700; font-size: 0.8rem; }
+
+        /* ─── STUDENT MULTI-UTILITY SUITE FEATURES ─── */
+        .utility-box-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        .utility-card-module { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 1rem; backdrop-filter: blur(5px); }
+        .utility-card-title { font-size: 0.8rem; font-weight: 700; color: var(--cyber-cyan); margin-bottom: 0.6rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .utility-input-row { display: flex; gap: 0.4rem; margin-bottom: 0.6rem; }
+        .utility-text-input { flex: 1; background: #000; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; padding: 0.4rem; color: #fff; font-size: 0.8rem; outline: none; }
+        .btn-utility-action { background: var(--primary-purple); color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; font-weight: 700; font-size: 0.75rem; cursor: pointer; }
+        .utility-output-list { max-height: 100px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.75rem; }
+        .utility-item-node { background: rgba(255,255,255,0.03); padding: 0.4rem; border-radius: 4px; display: flex; justify-content: space-between; }
+        .coming-soon-lbl { text-align: center; color: #9ca3af; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; letter-spacing: 1.5px; padding: 0.5rem; border: 1px dashed rgba(255,255,255,0.1); border-radius: 6px; margin-top: 1rem; background: rgba(0,0,0,0.2); animation: pulse 2s infinite;}
+
+        @media(max-width: 768px) {
+            .navbar-links-center { display: none; }
+            .screenshot-main-title { font-size: 3rem; }
+            .screenshot-giant-number { font-size: 4.5rem; }
+            .utility-box-row { grid-template-columns: 1fr; }
+            .gemini-chat-mainframe { flex-direction: column; height: 500px; }
+            .gemini-sidebar-commands { width: 100%; height: 130px; }
+            .floating-visitor-panel { position: static; transform: none; margin: 1rem auto; width: fit-content; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- VIDEO BACKGROUND FRAME -->
+    <div class="video-background-mainframe">
+        <video autoplay loop muted playsinline>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="video-overlay-mask"></div>
+
+    <!-- NAVBAR -->
+    <nav class="screenshot-navbar">
+        <div class="brand-logo-cluster">BISWAJIT <span>RABHA</span></div>
+        <ul class="navbar-links-center">
+            <li><a class="active">Home</a></li>
+            <li><a onclick="openSystemModal('routine')">Routine</a></li>
+            <li><a onclick="openSystemModal('idcard')">ID Card</a></li>
+            <li><a onclick="openSystemModal('ai')">Biswa AI</a></li>
+            <li><a onclick="openSystemModal('utilities')">Utilities</a></li>
+        </ul>
+        <button class="btn-pill-signup" onclick="openSystemModal('ai')">Launch Portal</button>
+    </nav>
+
+    <!-- HERO MAIN INTERFACE -->
+    <main class="hero-viewport-arena">
+        <div class="top-sub-tagline">Secure Mainframe Access Portal</div>
+        <h1 class="screenshot-main-title">BISWAJIT</h1>
+        <div class="screenshot-giant-number">RABHA</div>
+
+        <div class="badge-inline-container">
+            <div class="badge-node-item">Biswa AI Verified</div>
+            <div class="badge-node-item">Developer Suite v4</div>
+            <div class="badge-node-item">Premium Access</div>
+        </div>
+
+        <p class="hero-description-block">
+            Welcome to the official highly-encrypted control terminal interface engineered by BISWAJIT RABHA. Execute micro-utilities, monitor real-time routines, and communicate with Biswa AI.
+        </p>
+
+        <div class="cta-btn-deck">
+            <button class="btn-marketplace-primary" onclick="openSystemModal('idcard')">Generate ID Card</button>
+            <button class="btn-gemini-ai-launcher" onclick="openSystemModal('ai')">Talk to Biswa AI</button>
+        </div>
+
+        <div class="social-vector-grid">
+            <a href="#" class="social-link-icon-node">GitHub</a>
+            <a href="#" class="social-link-icon-node">LinkedIn</a>
+            <a href="#" class="social-link-icon-node">Instagram</a>
+        </div>
+
+        <!-- MAIN DISCLAIMER GLASS CARD -->
+        <div class="system-disclaimer-card">
+            <span class="disclaimer-lbl">CENTRAL CORE NOTICE</span>
+            <p class="disclaimer-text">
+                This platform belongs exclusively to BISWAJIT RABHA. Uncertified intrusion scans or algorithmic sniffing attempts will trigger automated network blocks.
+            </p>
+        </div>
+    </main>
+
+    <!-- SIDE PANEL LIVE WIDGET -->
+    <div class="floating-visitor-panel">
+        <div class="visitor-widget-lbl">Live Traffic Node</div>
+        <div class="visitor-widget-count" id="visitorCounter">002,481</div>
+    </div>
+
+    <!-- AUDIO WIDGET -->
+    <div class="audio-capsule-widget">
+        <button class="audio-ctrl-btn" id="audioPlayBtn">▶</button>
+        <span style="font-size:0.7rem; color:#aaa; font-weight:bold;">Music.mp3</span>
+        <input type="range" id="audioVolume" min="0" max="1" step="0.1" value="0.5" style="width:50px; accent-color:var(--primary-glow);">
+        <audio id="bgAudio" src="Music.mp3" loop></audio>
+    </div>
+
+    <!-- GLOBAL GLASS POPUP MODAL CONTROL SYSTEM -->
+    <div class="system-modal-overlay" id="portalModalSystem">
+        <div class="modal-window-frame">
+            <div class="modal-header-deck">
+                <h3 style="font-size:1.1rem; font-weight:900; letter-spacing:1px;" id="modalDynamicTitle">SYSTEM SUITE</h3>
+                <button class="btn-modal-close" onclick="closeSystemModal()">&times;</button>
+            </div>
+            
+            <div class="modal-navigation-tabs">
+                <button class="tab-nav-button" id="tabBtn-routine" onclick="switchModalTab('routine')">Routine</button>
+                <button class="tab-nav-button" id="tabBtn-idcard" onclick="switchModalTab('idcard')">ID Card</button>
+                <button class="tab-nav-button" id="tabBtn-ai" onclick="switchModalTab('ai')">Biswa AI</button>
+                <button class="tab-nav-button" id="tabBtn-utilities" onclick="switchModalTab('utilities')">Utilities</button>
+            </div>
+
+            <div class="modal-content-body">
+                
+                <!-- TAB 1: AUTOMATIC TIME BASED ROUTINE -->
+                <div class="modal-tab-panel" id="panel-routine">
+                    <div class="live-date-header-row">
+                        <div>
+                            <span class="pulse-dot"></span>
+                            <span style="font-weight:bold; font-size:0.9rem; margin-left:0.5rem;" id="liveClockDisplay">Loading clock...</span>
+                        </div>
+                        <div id="liveDayDisplay" style="font-size:0.8rem; font-weight:700; color:var(--cyber-cyan);">DAY</div>
+                    </div>
+                    <a href="full-routine.html" class="btn-full-routine-link">View Full Detailed Timetable Matrix</a>
+                    <div class="timetable-slots-wrapper" id="routineSlotsOutput">
+                        <!-- Dynamic calculations insert here -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: CYBERPUNK ID CARD DECK -->
+                <div class="modal-tab-panel" id="panel-idcard">
+                    <div class="premium-atx-id-card" id="captureIdCardTarget">
+                        <div class="id-card-glow-line"></div>
+                        <div class="id-top-deck">
+                            <div class="id-system-header">
+                                <div class="id-system-title">BISWAJIT RABHA</div>
+                                <div class="id-system-subtitle">OFFICIAL SECURITY PASSPORT</div>
+                            </div>
+                            <div class="id-gold-microchip"></div>
+                        </div>
+                        <div class="id-middle-deck">
+                            <div class="id-photo-frame">
+                                <img src="pfp.jpg" alt="Profile Photo" onerror="this.src='https://via.placeholder.com/90x110/111/00f5ff?text=USER'">
+                            </div>
+                            <div class="id-bio-details">
+                                <div class="id-account-serial">BR-999-SEC</div>
+                                <div style="margin-top:2px;">
+                                    <div class="id-field-lbl">Clearance Level</div>
+                                    <div class="id-field-val" style="color:var(--cyber-cyan); font-size:0.8rem;">Root Administrator</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="id-bottom-deck">
+                            <div>
+                                <div class="id-field-lbl">Identity Node</div>
+                                <div class="id-field-val">Biswa Developer</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div class="id-field-lbl">System Status</div>
+                                <div class="id-field-val" style="color:#22c55e;">ACTIVE</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-marketplace-primary" style="margin:0 auto;" onclick="downloadPremiumIDCard()">Export Card Snapshot (PNG)</button>
+                </div>
+
+                <!-- TAB 3: REAL RESPONSIVE BISWA AI BOT -->
+                <div class="modal-tab-panel" id="panel-ai">
+                    <div class="gemini-chat-mainframe">
+                        <div class="gemini-sidebar-commands">
+                            <div class="gemini-sidebar-title">Quick Actions</div>
+                            <div class="commands-scroller-node">
+                                <button class="command-badge-item" onclick="sendQuickCommand('Show today\'s active system schedule')">📅 Check System Schedule</button>
+                                <button class="command-badge-item" onclick="sendQuickCommand('Who created this beautiful terminal?')">💻 Terminal Creator Bio</button>
+                                <button class="command-badge-item" onclick="sendQuickCommand('What capabilities does this portal possess?')">⚡ Portal Specifications</button>
+                                <button class="command-badge-item" onclick="sendQuickCommand('Give me an inspiring cyber coding quote')">🔮 Generate Cyber Quote</button>
+                            </div>
+                        </div>
+                        <div class="gemini-chat-chatbox">
+                            <div class="gemini-chat-logs" id="aiChatLogs">
+                                <div class="gemini-bubble ai-side">
+                                    <div class="gemini-avatar">AI</div>
+                                    <div>Hello, I am Biswa AI. How can I assist you inside the mainframe today?</div>
+                                </div>
+                            </div>
+                            <div class="gemini-chat-input-bar">
+                                <input type="text" class="gemini-text-field" id="aiInputField" placeholder="Ask Biswa AI anything...">
+                                <button class="btn-gemini-send" onclick="triggerUserMessage()">Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: STUDENT CORE UTILITY SUITE -->
+                <div class="modal-tab-panel" id="panel-utilities">
+                    <div class="utility-box-row">
+                        <div class="utility-card-module">
+                            <div class="utility-card-title">🍅 Pomodoro Focus Engine</div>
+                            <div style="font-size:1.6rem; font-weight:900; text-align:center; margin:0.3rem 0; color:#ef4444;" id="pomoTimerDisplay">25:00</div>
+                            <div style="display:flex; gap:0.3rem;">
+                                <button class="btn-utility-action" style="flex:1;" id="btnPomoStart">Start</button>
+                                <button class="btn-utility-action" style="flex:1; background:#374151;" id="btnPomoReset">Reset</button>
+                            </div>
+                        </div>
+                        <div class="utility-card-module">
+                            <div class="utility-card-title">✍️ Assignment Deadlines</div>
+                            <div class="utility-input-row">
+                                <input type="text" class="utility-text-input" id="assignInput" placeholder="Task name...">
+                                <button class="btn-utility-action" onclick="addAssignmentTask()">Add</button>
+                            </div>
+                            <div class="utility-output-list" id="assignmentListWrapper"></div>
+                        </div>
+                    </div>
+                    <div class="utility-box-row">
+                        <div class="utility-card-module">
+                            <div class="utility-card-title">📈 CGPA Predictive Matrix</div>
+                            <div class="utility-input-row">
+                                <input type="number" step="0.01" class="utility-text-input" id="sgpaInput" placeholder="Enter SGPA">
+                                <button class="btn-utility-action" onclick="calculateCumulativeGpa()">Calculate</button>
+                            </div>
+                            <div style="font-size:0.75rem; color:#aaa;" id="cgpaOutputNode">Cumulative score will render here.</div>
+                        </div>
+                        <div class="utility-card-module">
+                            <div class="utility-card-title">📜 Study Notes Summarizer</div>
+                            <div class="utility-input-row">
+                                <input type="text" class="utility-text-input" id="notesRawInput" placeholder="Paste text chunks here...">
+                                <button class="btn-utility-action" onclick="summarizeNotesEngine()">Process</button>
+                            </div>
+                            <div style="font-size:0.75rem; color:#aaa; max-height:50px; overflow-y:auto;" id="summarizerOutputNode">Awaiting system notes strings...</div>
+                        </div>
+                    </div>
+                    <div class="coming-soon-lbl">More advanced features coming soon...</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SYSTEM LOGIC SCRIPTS -->
+    <script>
+        /* --- VISITOR TRAFFIC SIMULATOR --- */
+        setInterval(() => {
+            let elem = document.getElementById('visitorCounter');
+            let val = parseInt(elem.innerText.replace(/,/g, ''));
+            val += Math.floor(Math.random() * 3) + 1;
+            elem.innerText = val.toLocaleString();
+        }, 4000);
+
+        /* --- AUDIO MUSIC MACHINE --- */
+        const audio = document.getElementById('bgAudio');
+        const playBtn = document.getElementById('audioPlayBtn');
+        const volCtrl = document.getElementById('audioVolume');
+
+        playBtn.addEventListener('click', () => {
+            if(audio.paused) {
+                audio.play().catch(e => console.log("Audio play blocked. Needs interaction."));
+                playBtn.innerText = "⏸";
+            } else {
+                audio.pause();
+                playBtn.innerText = "▶";
+            }
+        });
+        volCtrl.addEventListener('input', (e) => { audio.volume = e.target.value; });
+
+        /* --- CENTRAL OVERLAY MODAL MANAGER --- */
+        function openSystemModal(targetTab) {
+            document.getElementById('portalModalSystem').style.display = 'flex';
+            switchModalTab(targetTab);
+        }
+        function closeSystemModal() {
+            document.getElementById('portalModalSystem').style.display = 'none';
+        }
+        function switchModalTab(tabKey) {
+            document.querySelectorAll('.tab-nav-button').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.modal-tab-panel').forEach(p => p.classList.remove('active'));
+            
+            document.getElementById(`tabBtn-${tabKey}`).classList.add('active');
+            document.getElementById(`panel-${tabKey}`).classList.add('active');
+            document.getElementById('modalDynamicTitle').innerText = `${tabKey.toUpperCase()} SUITE ENGINE`;
+        }
+
+        /* --- AUTOMATIC COMPLEX TIME ROUTINE SYSTEM --- */
+        const routineDatabase = {
+            "Sunday": [],
+            "Monday": [
+                { time: "09:00 - 10:00", subject: "Mathematics Analysis" },
+                { time: "11:00 - 12:30", subject: "Advanced Cybernetics Architecture" },
+                { time: "14:00 - 15:30", subject: "Database Architecture Lab" }
+            ],
+            "Tuesday": [
+                { time: "10:00 - 11:30", subject: "Data Structures Structural Logic" },
+                { time: "13:00 - 14:30", subject: "Network Protocol Engineering" }
+            ],
+            "Wednesday": [
+                { time: "09:00 - 10:30", subject: "Software Engineering Models" },
+                { time: "11:00 - 12:00", subject: "Cyber Security Defensive Arrays" },
+                { time: "15:00 - 16:30", subject: "Open Source Systems Seminar" }
+            ],
+            "Thursday": [
+                { time: "10:00 - 12:00", subject: "Operating Systems Processing Nodes" },
+                { time: "14:00 - 16:00", subject: "Artificial Intelligence Matrix Methods" }
+            ],
+            "Friday": [
+                { time: "09:00 - 10:30", subject: "Cloud System Architecture Deployments" },
+                { time: "11:30 - 13:00", subject: "Automata and Formal Logic Systems" }
+            ],
+            "Saturday": []
+        };
+
+        function runLiveRoutineEngine() {
+            const now = new Date();
+            document.getElementById('liveClockDisplay').innerText = now.toLocaleTimeString();
+            
+            const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+            const currentDay = dayNames[now.getDay()];
+            document.getElementById('liveDayDisplay').innerText = currentDay.toUpperCase();
+
+            const outputContainer = document.getElementById('routineSlotsOutput');
+            const todaysSlots = routineDatabase[currentDay] || [];
+
+            if (todaysSlots.length === 0) {
+                outputContainer.innerHTML = `<div style="text-align:center; padding:2rem; font-size:0.9rem; color:#aaa; font-style:italic; border:1px dashed rgba(255,255,255,0.1);">ajka routine khatam today is new routine coming</div>`;
+                return;
+            }
+
+            let htmlString = "";
+            todaysSlots.forEach(slot => {
+                htmlString += `
+                    <div class="slot-pill-node">
+                        <span style="color:var(--cyber-cyan); font-weight:700;">${slot.time}</span>
+                        <span style="color:#fff; font-weight:600;">${slot.subject}</span>
+                    </div>
+                `;
+            });
+            outputContainer.innerHTML = htmlString;
+        }
+        setInterval(runLiveRoutineEngine, 1000);
+        runLiveRoutineEngine();
+
+        /* --- PREMIUM SCREENSHOT CARD SNAPSHOT CAPTURER --- */
+        function downloadPremiumIDCard() {
+            const node = document.getElementById('captureIdCardTarget');
+            html2canvas(node, { scale: 3, useCORS: true, backgroundColor: null }).then(canvas => {
+                const hyperlink = document.createElement('a');
+                hyperlink.download = 'Biswajit_Rabha_Premium_ID.png';
+                hyperlink.href = canvas.toDataURL('image/png');
+                hyperlink.click();
+            });
+        }
+
+        /* --- REAL WORKING INTEGRATED BISWA AI CHAT MACHINE --- */
+        const aiField = document.getElementById('aiInputField');
+        aiField.addEventListener('keypress', (e) => { if(e.key === 'Enter') triggerUserMessage(); });
+
+        function triggerUserMessage() {
+            const txt = aiField.value.trim();
+            if(!txt) return;
+            renderChatBubble(txt, 'user-side');
+            aiField.value = "";
+            
+            setTimeout(() => {
+                let systemReply = processAlgorithmicResponse(txt);
+                renderChatBubble(systemReply, 'ai-side');
+            }, 750);
+        }
+
+        function sendQuickCommand(cmdString) {
+            renderChatBubble(cmdString, 'user-side');
+            setTimeout(() => {
+                let systemReply = processAlgorithmicResponse(cmdString);
+                renderChatBubble(systemReply, 'ai-side');
+            }, 600);
+        }
+
+        function renderChatBubble(msg, targetClass) {
+            const logs = document.getElementById('aiChatLogs');
+            const bubble = document.createElement('div');
+            bubble.className = `gemini-bubble ${targetClass}`;
+            
+            if(targetClass === 'ai-side') {
+                bubble.innerHTML = `<div class="gemini-avatar">AI</div><div>${msg}</div>`;
+            } else {
+                bubble.innerText = msg;
+            }
+            
+            logs.appendChild(bubble);
+            logs.scrollTop = logs.scrollHeight;
+        }
+
+        function processAlgorithmicResponse(query) {
+            let lc = query.toLowerCase();
+            if(lc.includes('schedule') || lc.includes('routine')) {
+                return "The core mainframe matrix displays the scheduling sub-systems accurately under the 'Routine' interface module tab above.";
+            }
+            if(lc.includes('creator') || lc.includes('who made') || lc.includes('who created')) {
+                return "This futuristic control node ecosystem was entirely envisioned, planned, and programmed by BISWAJIT RABHA.";
+            }
+            if(lc.includes('capabilities') || lc.includes('portal') || lc.includes('specifications')) {
+                return "This system coordinates multi-tier engineering suites: real-time clocks, high-definition canvas rendering export systems, and automated reactive logic matrices.";
+            }
+            if(lc.includes('quote') || lc.includes('inspiring')) {
+                const quotes = [
+                    "Code is like humor. When you have to explain it, it’s bad.",
+                    "Fix the cause, not the symptom.",
+                    "Optimism is a occupational hazard of programming: feedback is the treatment."
+                ];
+                return quotes[Math.floor(Math.random() * quotes.length)];
+            }
+            return "Query safely received inside the database logs. Mainframe administrator BISWAJIT RABHA has been notified of your analytical request.";
+        }
+
+        /* --- STUDENT UTILITY FUNCTIONS ENGINE --- */
+        let pomoMinutes = 25, pomoSeconds = 0, pomoTimerInterval = null;
+        document.getElementById('btnPomoStart').addEventListener('click', () => {
+            if(pomoTimerInterval) {
+                clearInterval(pomoTimerInterval);
+                pomoTimerInterval = null;
+                document.getElementById('btnPomoStart').innerText = "Start";
+            } else {
+                document.getElementById('btnPomoStart').innerText = "Pause";
+                pomoTimerInterval = setInterval(() => {
+                    if(pomoSeconds === 0) {
+                        if(pomoMinutes === 0) {
+                            clearInterval(pomoTimerInterval);
+                            alert("Time is complete! Take a break.");
+                            return;
+                        }
+                        pomoMinutes--; pomoSeconds = 59;
+                    } else { pomoSeconds--; }
+                    document.getElementById('pomoTimerDisplay').innerText = 
+                        `${pomoMinutes.toString().padStart(2,'0')}:${pomoSeconds.toString().padStart(2,'0')}`;
+                }, 1000);
+            }
+        });
+        document.getElementById('btnPomoReset').addEventListener('click', () => {
+            clearInterval(pomoTimerInterval); pomoTimerInterval = null;
+            pomoMinutes = 25; pomoSeconds = 0;
+            document.getElementById('pomoTimerDisplay').innerText = "25:00";
+            document.getElementById('btnPomoStart').innerText = "Start";
+        });
+
+        function addAssignmentTask() {
+            const inp = document.getElementById('assignInput');
+            if(!inp.value.trim()) return;
+            const item = document.createElement('div');
+            item.className = 'utility-item-node';
+            item.innerHTML = `<span>${inp.value}</span><span style="color:#ef4444; cursor:pointer;" onclick="this.parentElement.remove()">✕</span>`;
+            document.getElementById('assignmentListWrapper').appendChild(item);
+            inp.value = "";
+        }
+
+        let trackedSgpaSum = 0, inputSemestersCounter = 0;
+        function calculateCumulativeGpa() {
+            const val = parseFloat(document.getElementById('sgpaInput').value);
+            if(isNaN(val) || val < 0 || val > 10) { alert("Invalid scoring metric input."); return; }
+            trackedSgpaSum += val; inputSemestersCounter++;
+            let aggregate = trackedSgpaSum / inputSemestersCounter;
+            document.getElementById('cgpaOutputNode').innerText = `Current CGPA Aggregate across ${inputSemestersCounter} Semesters: ${aggregate.toFixed(2)}`;
+            document.getElementById('sgpaInput').value = "";
+        }
+
+        function summarizeNotesEngine() {
+            const raw = document.getElementById('notesRawInput').value.trim();
+            if(!raw) return;
+            document.getElementById('summarizerOutputNode').innerText = `Summary: ${raw.slice(0, 60)}... [Processed Securely by Admin Panel]`;
+            document.getElementById('notesRawInput').value = "";
+        }
+    </script>
+</body>
+</html>
